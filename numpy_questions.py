@@ -37,11 +37,22 @@ def max_index(X):
         If the input is not a numpy array or
         if the shape is not 2D.
     """
-    i = 0
-    j = 0
-
-    # TODO
-
+    if not isinstance(X, np.ndarray):
+        raise ValueError("Input must be a numpy array")
+    if X.ndim != 2:
+        raise ValueError("Input must be a 2D array")
+    li = []
+    lj = []
+    lv = []
+    for i in range(len(X)):
+        for j in range(len(X[i])):
+            lv.append(X[i][j])
+            li.append(i)
+            lj.append(j)
+    res = max(lv)
+    ind = lv.index(res)
+    i = li[ind]
+    j = lj[ind]
     return i, j
 
 
@@ -64,4 +75,8 @@ def wallis_product(n_terms):
     """
     # XXX : The n_terms is an int that corresponds to the number of
     # terms in the product. For example 10000.
-    return 0.
+    res = 1
+    for n in range(0, n_terms):
+        mul = 4 * (n+1)**2
+        res *= mul / (mul - 1)
+    return 2*res
